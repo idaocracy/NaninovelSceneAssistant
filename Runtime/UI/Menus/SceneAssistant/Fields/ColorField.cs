@@ -91,16 +91,16 @@ namespace NaninovelSceneAssistant
 
 		private void SampleTexture()
 		{
-			var initialTexture = cameraManager.Camera.targetTexture;
-			cameraManager.Camera.targetTexture = samplerTexture;
+			var initialTexture = cameraManager.Main.targetTexture;
+			cameraManager.Main.targetTexture = samplerTexture;
 			ForceTransitionalSpritesUpdate();
-			cameraManager.Camera.Render();
-			cameraManager.Camera.targetTexture = initialTexture;
+			cameraManager.Main.Render();
+			cameraManager.Main.targetTexture = initialTexture;
 
-			var initialUITexture = cameraManager.UICamera.targetTexture;
-			cameraManager.UICamera.targetTexture = samplerTexture;
-			cameraManager.UICamera.Render();
-			cameraManager.UICamera.targetTexture = initialUITexture;
+			var initialUITexture = cameraManager.UI.targetTexture;
+			cameraManager.UI.targetTexture = samplerTexture;
+			cameraManager.UI.Render();
+			cameraManager.UI.targetTexture = initialUITexture;
 
 			var samplerImage = samplerTexture.ToTexture2D();
 
@@ -114,7 +114,7 @@ namespace NaninovelSceneAssistant
 		void ForceTransitionalSpritesUpdate ()
 		{
 			var updateMethod = typeof(TransitionalSpriteRenderer).GetMethod("Update", BindingFlags.NonPublic | BindingFlags.Instance);
-			var sprites = UnityEngine.Object.FindObjectsByType<TransitionalSpriteRenderer>(FindObjectsSortMode.None);
+			var sprites = UnityEngine.Object.FindObjectsByType<TransitionalSpriteRenderer>();
 			foreach (var sprite in sprites)
 				updateMethod.Invoke(sprite, null);
 		}

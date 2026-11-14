@@ -1,6 +1,9 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
 using Naninovel;
+#if UNITY_6000_7_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 #if UNITY_EDITOR 
 using UnityEditor;
 #endif
@@ -23,6 +26,9 @@ namespace NaninovelSceneAssistant
 
 #if UNITY_EDITOR  
 
+#if UNITY_6000_7_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     [CustomEditor(typeof(SceneAssistantSpawnObject))]
     public abstract class SpawnObjectEditor : Editor
     {

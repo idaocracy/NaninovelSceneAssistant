@@ -1,6 +1,9 @@
 ﻿using System;
 using Naninovel;
 using UnityEngine;
+#if UNITY_6000_7_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace NaninovelSceneAssistant
 {
@@ -15,6 +18,9 @@ namespace NaninovelSceneAssistant
         Awaitable ResetState();
     }
 
+#if UNITY_6000_7_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public abstract class CommandParameterData
     {
         public CommandParameterData(string name, params Func<bool>[] getCondition)
@@ -71,9 +77,9 @@ namespace NaninovelSceneAssistant
             StateManager.AddOnGameSerializeTask(HandleSerialization);
         }
 
-        private void HandleSerialization(GameStateMap stateMap)
+        private async void HandleSerialization(GameStateMap stateMap)
         {
-            ResetState();
+            await ResetState();
         }
 
         public override string GetCommandValue(bool paramOnly) => this.GetCommandValue<T>(paramOnly);

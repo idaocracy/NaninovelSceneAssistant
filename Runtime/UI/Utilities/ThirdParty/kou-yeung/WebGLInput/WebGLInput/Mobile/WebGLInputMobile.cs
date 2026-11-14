@@ -5,6 +5,9 @@ using UnityEngine.EventSystems;
 using System.Runtime.InteropServices; // for DllImport
 using AOT;
 using System;
+#if UNITY_6000_7_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace WebGLSupport
 {
@@ -27,6 +30,9 @@ namespace WebGLSupport
 #endif
     }
 
+#if UNITY_6000_7_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class WebGLInputMobile : MonoBehaviour, IPointerDownHandler
     {
         static Dictionary<int, WebGLInputMobile> instances = new Dictionary<int, WebGLInputMobile>();

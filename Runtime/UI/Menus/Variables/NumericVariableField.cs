@@ -12,7 +12,7 @@ namespace NaninovelSceneAssistant
             Data = data;
             Label.text = data.Name;
 
-            inputField.Initialize(() => inputField.FloatValue = data.Value, v => data.Value = new CustomVariableValue(v).Number);
+            inputField.Initialize(() => inputField.FloatValue = data.Value, v => data.Value = new VariableValue(v).Number);
 
             var floatDropDown = inputField.GetComponentInChildren<TMP_Dropdown>();
             floatDropDown.onValueChanged.AddListener(ChangeFloatValueContentType);

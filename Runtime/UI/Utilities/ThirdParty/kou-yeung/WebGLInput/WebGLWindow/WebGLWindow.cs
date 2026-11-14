@@ -2,6 +2,9 @@
 using AOT;
 using System.Runtime.InteropServices; // for DllImport
 using UnityEngine;
+#if UNITY_6000_7_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace WebGLSupport
 {
@@ -30,6 +33,9 @@ namespace WebGLSupport
 #endif
     }
 
+#if UNITY_6000_7_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public static class WebGLWindow
     {
         static WebGLWindow()

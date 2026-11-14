@@ -14,8 +14,8 @@ namespace NaninovelSceneAssistant
 		protected override string CommandNameAndId => CameraCommandName;
 		public override string Id => GameObject.name.Replace("(Clone)", "");
 		protected ICameraManager CameraManager => Service;
-		public override GameObject GameObject => CameraManager.Camera.gameObject; 
-		protected List<MonoBehaviour> CameraComponents => CameraManager.Camera.GetComponents<MonoBehaviour>().Where(c => c.GetType() != typeof(Camera)).ToList();
+		public override GameObject GameObject => CameraManager.Main.gameObject; 
+		protected List<MonoBehaviour> CameraComponents => CameraManager.Main.GetComponents<MonoBehaviour>().Where(c => c.GetType() != typeof(Camera)).ToList();
 		protected override void AddCommandParameters()
 		{
 			ICommandParameterData rotationData = null;

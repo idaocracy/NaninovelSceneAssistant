@@ -7,9 +7,15 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
+#if UNITY_6000_7_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace NaninovelSceneAssistant
 {
+#if UNITY_6000_7_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     [Serializable]
     public partial class SceneAssistantEditor : EditorWindow, IHasCustomMenu
     {

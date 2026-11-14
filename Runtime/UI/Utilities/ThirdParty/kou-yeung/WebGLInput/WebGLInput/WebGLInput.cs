@@ -10,6 +10,9 @@ using AOT;
 using System.Runtime.InteropServices; // for DllImport
 using System.Collections;
 using UnityEngine.EventSystems;
+#if UNITY_6000_7_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace WebGLSupport
 {
@@ -100,6 +103,9 @@ namespace WebGLSupport
 #endif
     }
 
+#if UNITY_6000_7_OR_NEWER
+    [NoAutoStaticsCleanup]
+#endif
     public class WebGLInput : MonoBehaviour, IComparable<WebGLInput>
     {
         static Dictionary<int, WebGLInput> instances = new Dictionary<int, WebGLInput>();
@@ -431,6 +437,9 @@ namespace WebGLSupport
         /// to manage tab focus
         /// base on scene position
         /// </summary>
+#if UNITY_6000_7_OR_NEWER
+        [NoAutoStaticsCleanup]
+#endif
         static class WebGLInputTabFocus
         {
             static List<WebGLInput> inputs = new List<WebGLInput>();

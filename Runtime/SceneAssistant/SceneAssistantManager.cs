@@ -18,7 +18,7 @@ namespace NaninovelSceneAssistant
 		private IReadOnlyCollection<IActorManager> actorServices;
 		private ISpawnManager spawnManager;
 		private IScriptPlayer scriptPlayer;
-		private ICustomVariableManager variableManager;
+		private IVariableManager variableManager;
 		private IUnlockableManager unlockableManager;
 		private IStateManager stateManager;
 		private IUIManager uiManager;
@@ -56,7 +56,7 @@ namespace NaninovelSceneAssistant
 
 			spawnManager = Engine.GetService<ISpawnManager>();
 			scriptPlayer = Engine.GetService<IScriptPlayer>();
-			variableManager = Engine.GetService<ICustomVariableManager>();
+			variableManager = Engine.GetService<IVariableManager>();
 			unlockableManager = Engine.GetService<IUnlockableManager>();
 			stateManager = Engine.GetService<IStateManager>();
 			uiManager = Engine.GetService<IUIManager>();
@@ -73,8 +73,10 @@ namespace NaninovelSceneAssistant
             stateManager.OnResetFinished += UpdateDataLists;
             stateManager.OnRollbackFinished += UpdateDataLists;
 
-			foreach (var variable in variableManager.Variables.ToList()) AddCustomVariable(variable.Name, variable.Value);
-				variableManager.OnVariableUpdated += HandleOnVariableUpdated;
+			var variables = new List<Variable>();
+			variableManager.CollectVariables(variables);
+			foreach (var variable in variables) AddVariable(variable.Id, variable.Value);
+			variableManager.OnVariableUpdated += HandleOnVariableUpdated;
             InitializeVariableFilterMenus();
 
             foreach (var unlockable in unlockableManager.ItemIds.ToList())
@@ -87,11 +89,11 @@ namespace NaninovelSceneAssistant
             Initialized = true;
         }
 
-        private void AddCustomVariable(string name, CustomVariableValue variable)
+        private void AddVariable(string name, VariableValue variable)
         {
-		    if (variable.Type == CustomVariableValueType.Boolean)
+		    if (variable.Type == VariableValueType.Boolean)
 		        VariableDataList.TryAdd(name, new BooleanVariableData(name));
-		    else if(variable.Type == CustomVariableValueType.Numeric)
+		    else if(variable.Type == VariableValueType.Numeric)
 		        VariableDataList.TryAdd(name, new NumericVariableData(name));
 		    else
 		        VariableDataList.TryAdd(name, new StringVariableData(name));
@@ -101,9 +103,12 @@ namespace NaninovelSceneAssistant
 
 		private void UpdateDataLists()
 		{
+			var variables = new List<Variable>();
+			variableManager.CollectVariables(variables);
 			foreach (var variableData in VariableDataList.ToList())
 			{
-				if (variableManager.Variables.All(v => v.Name != variableData.Key))
+
+				if (variables.All(v => v.Id != variableData.Key))
 					VariableDataList.Remove(variableData.Key);
 			}
 		}
@@ -121,7 +126,7 @@ namespace NaninovelSceneAssistant
 				VariableFilterMenus.Add("Characters", ids.ToArray());
 			}
 			
-			foreach (var menu in Configuration.CustomVariableFilterMenus) 
+			foreach (var menu in Configuration.VariableFilterMenus) 
 				if(!string.IsNullOrEmpty(menu)) VariableFilterMenus.Add(FormatFilterMenuItem(menu), new string[] { menu });
 		}
         
@@ -149,13 +154,13 @@ namespace NaninovelSceneAssistant
 			return value.Substring(0, value.Length - 1);
 		}
 		
-		private void HandleOnVariableUpdated(CustomVariableUpdatedArgs args)
+		private void HandleOnVariableUpdated(VariableUpdatedArgs args)
 		{
-			if(!VariableDataList.ContainsKey(args.Name)) AddCustomVariable(args.Name, (CustomVariableValue)args.Value);
+			if(!VariableDataList.ContainsKey(args.Id)) AddVariable(args.Id, (VariableValue)args.Value);
 			else
 			{
-				var variable = VariableDataList.Remove(args.Name);
-				if(args.Value != null) AddCustomVariable(args.Name, (CustomVariableValue)args.Value);
+				var variable = VariableDataList.Remove(args.Id);
+				if(args.Value != null) AddVariable(args.Id, (VariableValue)args.Value);
 			}
 		}
 

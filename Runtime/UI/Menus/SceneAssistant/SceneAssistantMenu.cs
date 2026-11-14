@@ -6,9 +6,15 @@ using UnityEngine;
 using UnityEngine.UI;
 using Naninovel;
 using TMPro;
+#if UNITY_6000_7_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace NaninovelSceneAssistant
 {
+#if UNITY_6000_7_OR_NEWER
+	[NoAutoStaticsCleanup]
+#endif
 	public class SceneAssistantMenu : SceneAssistantWindowMenu, ISceneAssistantLayout
 	{
 		[Header("Main elements")]

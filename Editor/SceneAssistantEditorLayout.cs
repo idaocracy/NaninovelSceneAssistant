@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace NaninovelSceneAssistant
 {
-	public partial class SceneAssistantEditor : EditorWindow, ISceneAssistantLayout, ICustomVariableLayout,
+	public partial class SceneAssistantEditor : EditorWindow, ISceneAssistantLayout, IVariableLayout,
 		IUnlockableLayout, IScriptLayout, IUILayout
 	{
 		private static int buttonWidth = 150;

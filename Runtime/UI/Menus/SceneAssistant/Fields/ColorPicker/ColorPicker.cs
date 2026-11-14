@@ -5,9 +5,15 @@ using UnityEngine.Events;
 using System;
 using TMPro;
 using Naninovel;
+#if UNITY_6000_7_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace NaninovelSceneAssistant
 {
+#if UNITY_6000_7_OR_NEWER
+	[NoAutoStaticsCleanup]
+#endif
 	public class ColorPicker : ScriptableUIBehaviour, IPointerEnterHandler, IPointerExitHandler
 	{
 		protected Slider AlphaSlider => alphaSliderObject?.GetComponentInChildren<Slider>();

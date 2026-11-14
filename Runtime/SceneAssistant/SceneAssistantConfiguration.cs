@@ -17,7 +17,7 @@ namespace  NaninovelSceneAssistant
         public string CharacterVariableFilterTemplate = "{%CHARACTERID%}_";
 
         [Tooltip(("Variable name should start with a letter and can contain only latin characters, numbers and underscores."))]
-        public List<string> CustomVariableFilterMenus;
+        public List<string> VariableFilterMenus;
         
         [Header("Unlockables")]
         [Tooltip("Automatically create a menu for CG resources.")]

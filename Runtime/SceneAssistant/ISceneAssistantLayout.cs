@@ -23,7 +23,7 @@ namespace NaninovelSceneAssistant {
 		void ListField(IListCommandParameterData list, params ToggleGroupData[] toggleGroup);
 	}
 
-	public interface ICustomVariableLayout 
+	public interface IVariableLayout 
 	{
 		void StringVariableField(StringVariableData variable);
 		void BooleanVariableField(BooleanVariableData variable);

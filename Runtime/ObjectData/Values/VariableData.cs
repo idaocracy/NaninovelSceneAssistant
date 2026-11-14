@@ -7,7 +7,7 @@ namespace NaninovelSceneAssistant
     {
         string Name { get; }
 
-        void DisplayField(ICustomVariableLayout layout);
+        void DisplayField(IVariableLayout layout);
     }
 
     public abstract class VariableData<T> : IDisposable, IVariableData where T : IConvertible
@@ -17,7 +17,7 @@ namespace NaninovelSceneAssistant
         public bool Changed { get; set; }
 
         protected SceneAssistantManager SceneAssistantManager => Engine.GetService<SceneAssistantManager>();
-        protected ICustomVariableManager CustomVariableManager => Engine.GetService<ICustomVariableManager>();
+        protected IVariableManager VariableManager => Engine.GetService<IVariableManager>();
 
 
         public VariableData(string name)
@@ -32,7 +32,7 @@ namespace NaninovelSceneAssistant
             Changed = false;
         }
 
-        public abstract void DisplayField(ICustomVariableLayout layout);
+        public abstract void DisplayField(IVariableLayout layout);
         public void Dispose()
         {
             SceneAssistantManager.OnSceneAssistantReset -= HandleReset;
@@ -43,10 +43,10 @@ namespace NaninovelSceneAssistant
     {
         public NumericVariableData(string name) : base(name)
         {
-            Value = CustomVariableManager.GetVariableValue(name).Number;
+            Value = VariableManager.GetValue(Name).Value.Number;
         }
-        public override float Value { get => CustomVariableManager.GetVariableValue(Name).Number; set => CustomVariableManager.SetVariableValue(Name, new CustomVariableValue(value)); }
-        public override void DisplayField(ICustomVariableLayout layout) => layout.NumericVariableField(this);
+        public override float Value { get => VariableManager.GetValue(Name).Value.Number; set => VariableManager.SetValue(Name, new VariableValue(value)); }
+        public override void DisplayField(IVariableLayout layout) => layout.NumericVariableField(this);
 
     }
 
@@ -54,11 +54,11 @@ namespace NaninovelSceneAssistant
     {
         public BooleanVariableData(string name) : base(name)
         {
-            Value = CustomVariableManager.GetVariableValue(name).Boolean;
+            Value = VariableManager.GetValue(Name).Value.Boolean;
         }
 
-        public override bool Value { get => CustomVariableManager.GetVariableValue(Name).Boolean; set => CustomVariableManager.SetVariableValue(Name, new CustomVariableValue(value)); }
-        public override void DisplayField(ICustomVariableLayout layout) => layout.BooleanVariableField(this);
+        public override bool Value { get => VariableManager.GetValue(Name).Value.Boolean; set => VariableManager.SetValue(Name, new VariableValue(value)); }
+        public override void DisplayField(IVariableLayout layout) => layout.BooleanVariableField(this);
 
     }
 
@@ -66,11 +66,11 @@ namespace NaninovelSceneAssistant
     {
         public StringVariableData(string name) : base(name)
         {
-            Value = CustomVariableManager.GetVariableValue(name).String;
+            Value = VariableManager.GetValue(name).Value.String;
         }
 
-        public override string Value { get => CustomVariableManager.GetVariableValue(Name).String; set => CustomVariableManager.SetVariableValue(Name, new CustomVariableValue(value)); }
-        public override void DisplayField(ICustomVariableLayout layout) => layout.StringVariableField(this);
+        public override string Value { get => VariableManager.GetValue(Name).Value.String; set => VariableManager.SetValue(Name, new VariableValue(value)); }
+        public override void DisplayField(IVariableLayout layout) => layout.StringVariableField(this);
 
     }
 }

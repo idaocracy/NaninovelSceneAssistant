@@ -7,7 +7,7 @@ using TMPro;
 
 namespace NaninovelSceneAssistant
 {
-	public class VariablesMenu : SceneAssistantWindowMenu, ICustomVariableLayout
+	public class VariablesMenu : SceneAssistantWindowMenu, IVariableLayout
 	{
 		[SerializeField] private Transform dataContainer;
 		[SerializeField] private TMP_InputField searchField;
